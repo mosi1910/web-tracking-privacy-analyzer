@@ -30,10 +30,6 @@ The four variants are **accept**, **reject**, **uBlock Origin Lite**, and **AdGu
 
 [Read the illustrated analysis report (PDF)](report/tracking_privacy_analysis.pdf). It presents the six comparisons and documents the scope and limitations of this four-session observation. The public report omits the original student identifiers and raw network identifiers.
 
-## Public report
-
-[Read the illustrated analysis report (PDF)](report/tracking_privacy_analysis.pdf). It presents the six comparisons and documents the scope and limitations of this four-session observation. The public report omits the original student identifiers and raw network identifiers.
-
 ## Install
 
 Requires Python 3.10+.
@@ -44,6 +40,26 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## Try the synthetic demo
+
+After installing the dependencies, run this from the repository root.
+
+```bash
+python src/tracking_analyzer.py --data-dir examples/synthetic --site example.com --output-dir demo-output --plot
+```
+
+The command writes four JSON summaries and `demo-output/plots.png`. The
+synthetic captures use reserved example domains, documentation IP addresses,
+and a made-up cookie. The variant names match the CLI defaults. Their counts
+illustrate the output format and are unrelated to the public results above.
+
+| Variant | HTTP requests | Third-party domains |
+| --- | ---: | ---: |
+| accept | 4 | 2 |
+| reject | 3 | 1 |
+| uBlock | 1 | 0 |
+| AdGuard | 2 | 0 |
 
 ## Run on your own local captures
 
@@ -71,4 +87,4 @@ python -m unittest discover -s tests -v
 
 ## Security and privacy
 
-Original HAR files were exported with sensitive headers and must **not** be published: they may expose session cookies, authorization headers, browser identifiers, query parameters, and personal data. Detailed per-request JSON exports can include cookie values. `.gitignore` excludes these by default. The published aggregate results do not include raw URLs, cookie values, or IP addresses.
+Original HAR files were exported with sensitive headers and must **not** be published: they may expose session cookies, authorization headers, browser identifiers, query parameters, and personal data. Detailed per-request JSON exports can include cookie values. Keep private outputs outside the repository. `.gitignore` excludes HAR captures by default and allows the synthetic examples. The published aggregate results do not include raw URLs, cookie values, or IP addresses.

@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+/demo-output/
+*.har
+!/examples/synthetic/*.har
